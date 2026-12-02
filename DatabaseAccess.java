@@ -138,5 +138,33 @@ private static java.util.Random random = new java.util.Random();
         return null;
     }
 
-    
+    public Enemy selectEnemy(int enemyChoice) {
+
+        Connection con = Connect();
+        String sql = "SELECT * FROM enemy WHERE id = ?";
+
+        try {
+            PreparedStatement stmt = con.prepareStatement(sql);
+            stmt.setInt(1, enemyChoice);
+            ResultSet rs = stmt.executeQuery();
+
+            if (rs.next()) {
+                String id = rs.getString("id");
+                String name = rs.getString("name");
+                System.out.println(id + ":" + name + "が現れた！");
+                int hp = rs.getInt("hp");
+                int atk = rs.getInt("atk");
+                int mp = rs.getInt("mp");
+
+                Enemy enemy = new Enemy(name, hp, atk, mp);
+                return enemy;
+            }
+        } catch (SQLException e) {
+            System.out.println("SQLの実行でエラーが発生しました。");
+            e.printStackTrace();
+        } finally {
+            Disconnect(con);
+        }
+        return null;
+    }
 }
