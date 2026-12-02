@@ -58,5 +58,11 @@ public class Game {
             Enemy enemy = db.selectEnemy(numberList.get(i));
             System.out.println("敵のステータス: " + enemy.getStatus());
         }
+
+        player.heal();
+        player.heal();
+        player.heal();
+        player.heal();
+
     }
 }
