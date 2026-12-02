@@ -1,7 +1,7 @@
 class Player {
-    private String name;
+    public String name;
     private String position;
-    private int hp;
+    public int hp;
     private int mp;
     private int atk;
     private static java.util.Random random = new java.util.Random();

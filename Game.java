@@ -1,4 +1,9 @@
 import java.util.Scanner;
+import java.util.Collections;
+import java.util.Random;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.List;
 public class Game {
     private static java.util.Random random = new java.util.Random();
     public static void main(String[] args) {
@@ -45,6 +50,13 @@ public class Game {
         Player memberObj = db.selectMember(memberChoice);
 
         System.out.println("仲間のステータス: " + memberObj.getStatus());
-        // Battle.main(args);
+        
+        
+        List<Integer> numberList = Arrays.asList(1, 2, 3, 4, 5);
+        Collections.shuffle(numberList);
+        for (int i = 0; i < 5; i++) {
+            Enemy enemy = db.selectEnemy(numberList.get(i));
+            System.out.println("敵のステータス: " + enemy.getStatus());
+        }
     }
 }
