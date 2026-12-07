@@ -6,6 +6,7 @@ class Player {
     private int atk;
     private static final int MAX_HEAL=3;
     private int healCount;
+    public String weak = "";
     private static java.util.Random random = new java.util.Random();
 
     public Player(String name, String position, int hp, int atk, int mp) {
