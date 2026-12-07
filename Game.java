@@ -54,9 +54,21 @@ public class Game {
         
         List<Integer> numberList = Arrays.asList(1, 2, 3, 4, 5);
         Collections.shuffle(numberList);
+        Battle battle = new Battle();
+        int count = 0;
         for (int i = 0; i < 5; i++) {
             Enemy enemy = db.selectEnemy(numberList.get(i));
             System.out.println("敵のステータス: " + enemy.getStatus());
+            if (battle.fight(player, memberObj, enemy)) {
+                break;
+            }
+            count++;
         }
+
+        if (count == 5) {
+            System.out.println(player.name + "一行は魔族から世界を救った！");
+        }
+    
+
     }
 }
