@@ -1,6 +1,8 @@
 class Battle {
     public boolean fight(Player player, Player member, Enemy enemy) {
+        java.util.Random random = new java.util.Random();
         while (player.hp > 0 && enemy.hp > 0) { 
+        System.out.println(player.name + "のターン");
         System.out.println("1:攻撃 2:回復\n");
         java.util.Scanner scanner = new java.util.Scanner(System.in);
         int choice = scanner.nextInt();
@@ -25,6 +27,12 @@ class Battle {
             System.out.println("無効な選択です");
         }
         if (member.hp > 0) {
+            int isWeak = random.nextInt(3) + 1;
+            if (isWeak == 3) {
+                System.out.println(member.name + "は" + member.weak + "のためお休み。");
+                continue;
+            }
+            System.out.println(member.name + "のターン");
             System.out.println("1:攻撃 2:回復\n");
             java.util.Scanner memberScanner = new java.util.Scanner(System.in);
             int memberChoice = memberScanner.nextInt();
@@ -50,7 +58,6 @@ class Battle {
             }
         if (enemy.hp > 0) {
             System.out.println(enemy.name + "は" + player.name + "を攻撃した！");
-            java.util.Random random = new java.util.Random();
             int action = random.nextInt(2)+1;
             if (action == 1) {
                 enemy.attack(player);
@@ -59,6 +66,8 @@ class Battle {
                 enemy.Zoltraak(player);
                 System.out.println(player.name + "の残りHP: " + player.hp);
             }
+        }     
+    }
         }
         if (player.hp <= 0) {
             System.out.println(player.name + "は倒れた！");
@@ -68,9 +77,8 @@ class Battle {
             System.out.println(player.name + "の冒険は続く...");
             return false;
         }
-        }
         return false;
+        }
+
     }
-    return false;
-    }
-    }
+    

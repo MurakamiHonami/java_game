@@ -29,11 +29,11 @@ public class Game {
         int atk = 0;
         int mp = 0;
         if (job.equals("戦士") || job.equals("勇者")) {
-            atk = random.nextInt(100) + 1;
+            atk = random.nextInt(50) + 1;
             mp = random.nextInt(10) + 1;
         } else if (job.equals("魔法使い") || job.equals("聖職者")) {
             atk = random.nextInt(10) + 1;
-            mp = random.nextInt(100) + 1;
+            mp = random.nextInt(50) + 1;
         }
         
         Player player = new Player(name, job, hp, atk, mp);

@@ -124,8 +124,10 @@ private static java.util.Random random = new java.util.Random();
                 int hp = rs.getInt("hp");
                 int atk = rs.getInt("atk");
                 int mp = rs.getInt("mp");
+                String weak = rs.getString("weak");
 
                 Player player = new Player(name, className, hp, atk, mp);
+                player.weak = weak;
                 return player;
                 
             }
@@ -167,4 +169,5 @@ private static java.util.Random random = new java.util.Random();
         }
         return null;
     }
+
 }
